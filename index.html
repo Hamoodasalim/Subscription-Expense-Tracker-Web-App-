@@ -89,7 +89,7 @@ li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid 
 <div class="wrap">
   <div class="top">
     <div class="brand"><div class="logo">💸</div><div><h1>مصاريفي واشتراكاتي</h1><div class="sub">كل فلس تحت عينك</div></div></div>
-    <div class="tools"><input type="month" id="month" aria-label="الشهر"><button class="icon" id="exp" hidden aria-label="تصدير البيانات" title="تصدير البيانات (CSV)">⬇️</button><button class="icon" id="theme" aria-label="تغيير المظهر">🌓</button></div>
+    <div class="tools"><input type="month" id="month" aria-label="الشهر"><button class="icon" id="exp" aria-label="تصدير البيانات" title="تصدير البيانات (CSV)">⬇️</button><button class="icon" id="bak" aria-label="نسخة احتياطية" title="نسخة احتياطية (ملف)">💾</button><button class="icon" id="res" aria-label="استرجاع نسخة" title="استرجاع نسخة احتياطية">📂</button><input type="file" id="resf" accept="application/json,.json" hidden><button class="icon" id="theme" aria-label="تغيير المظهر">🌓</button></div>
   </div>
 
   <div class="stats">
@@ -243,8 +243,8 @@ li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid 
     var was=editE;save();endE();if(!was)$("et").value=d;render()});
   $("scancel").addEventListener("click",endS);
   $("ecancel").addEventListener("click",endE);
-  $("sdel").addEventListener("click",function(){if(!editS)return;data.subs=data.subs.filter(function(s){return s.id!==editS});save();endS();render()});
-  $("edel").addEventListener("click",function(){if(!editE)return;data.exps=data.exps.filter(function(s){return s.id!==editE});save();endE();render()});
+  $("sdel").addEventListener("click",function(){if(!editS||!confirm("حذف هالاشتراك؟"))return;data.subs=data.subs.filter(function(s){return s.id!==editS});save();endS();render()});
+  $("edel").addEventListener("click",function(){if(!editE||!confirm("حذف هالمصروف؟"))return;data.exps=data.exps.filter(function(s){return s.id!==editE});save();endE();render()});
   document.addEventListener("click",function(ev){var t=ev.target.closest("[data-es],[data-ee],[data-m]");if(!t)return;var d=t.dataset;
     if(d.es){var s=data.subs.filter(function(x){return x.id===d.es})[0];if(!s)return;
       editS=s.id;$("sn").value=s.name;$("sp").value=s.price;$("sc").value=String(s.cycle);$("sd").value=s.date;
@@ -261,8 +261,26 @@ li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid 
     data.exps.slice().sort(function(a,b){return a.date.localeCompare(b.date)}).forEach(function(e){rows.push(["مصروف",e.desc,e.cat,e.amount,e.date,""])});
     return "\ufeff"+rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")}
   var DL=null;
-  try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){DL=d;if(d)$("exp").hidden=false}).catch(function(){})}}catch(e){}
-  $("exp").addEventListener("click",function(){if(!DL)return;DL.save({filename:"expenses-"+today+".csv",data:csv()}).catch(function(){})});
+  try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){DL=d}).catch(function(){})}}catch(e){}
+  // Works on any site: a Blob download; inside Claude it uses the downloads helper instead.
+  function download(name,text,type){
+    if(DL){DL.save({filename:name,data:text}).catch(function(){});return}
+    var a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type:type}));
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
+  $("exp").addEventListener("click",function(){download("expenses-"+today+".csv",csv(),"text/csv;charset=utf-8")});
+  $("bak").addEventListener("click",function(){download("expenses-backup-"+today+".json",JSON.stringify(data),"application/json")});
+  $("res").addEventListener("click",function(){$("resf").click()});
+  function okRow(x,f){return x&&typeof x==="object"&&typeof x.id==="string"&&f(x)}
+  $("resf").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;
+    f.text().then(function(t){var p=JSON.parse(t);
+      var good=p&&Array.isArray(p.subs)&&Array.isArray(p.exps)
+        &&p.subs.every(function(x){return okRow(x,function(s){return typeof s.name==="string"&&isFinite(s.price)&&typeof s.date==="string"})})
+        &&p.exps.every(function(x){return okRow(x,function(e){return typeof e.desc==="string"&&isFinite(e.amount)&&typeof e.date==="string"})});
+      if(!good){alert("الملف مش نسخة احتياطية صحيحة من هالتطبيق.");return}
+      if(!confirm("رح تنستبدل بياناتك الحالية بـ "+p.subs.length+" اشتراك و"+p.exps.length+" مصروف. متأكد؟"))return;
+      data={subs:p.subs,exps:p.exps,budget:parseFloat(p.budget)||0};save();
+      if($("budget"))$("budget").value=data.budget||"";render()})
+    .catch(function(){alert("ما قدرت أقرأ الملف.")})});
   $("budget").addEventListener("input",function(){data.budget=parseFloat(this.value)||0;save();render()});
   $("month").addEventListener("change",render);$("ff").addEventListener("change",render);
   render();
