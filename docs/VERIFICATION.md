@@ -6,7 +6,7 @@ Verified 15 December 2026 against main `b65da57b7f506aef6dbba1e2356420a6b8c38ee6
 
 `index.html` adds the مصاريفي / English by M&M Cloud header, English founder credit with HTTPS company link, embedded SVG favicon and Terrace light palette. Muted, success, warning and placeholder colours meet text contrast requirements. Existing IBM Plex Sans Arabic, dark theme, grid, forms and application script remain.
 
-Cut M follows the approved Terrace [mark-light.svg](https://github.com/Hamoodasalim/portfolio/blob/web/mmc-16-terrace-site/public/brand/terrace/mark-light.svg); the favicon uses that mark on a paper tile in the MMC-25 kit style. It is embedded because the Worker build copies only index.html.
+Cut M follows the approved Terrace [source mark](evidence/terrace-mark.svg) (bundled here for public access); the favicon uses that mark on a paper tile in the MMC-25 kit style. It is embedded because the Worker build copies only index.html.
 
 ## Worker delivery: GitHub-connected main builds
 
