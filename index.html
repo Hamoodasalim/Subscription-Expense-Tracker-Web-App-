@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مصاريفي واشتراكاتي</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23F4F1E9%22%2F%3E%3Cpath%20d%3D%22M6%2036V13H14L21%2023L28%2011H32V14H35V36H28V23L23%2031H19L13%2023V36Z%22%20fill%3D%22%23244238%22%2F%3E%3Cpath%20d%3D%22M39%2030H45V36H39Z%22%20fill%3D%22%23244238%22%2F%3E%3C%2Fsvg%3E">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f2f5f3;--card:#ffffff;--ink:#1d2b28;--muted:#6b7c78;--line:#e1e8e5;--soft:#eaf1ee;--pri:#3a8573;--pri-ink:#fff;--warn:#d1583c;--warn-bg:#fcebe6;--ok:#2f8f5b;--ok-bg:#e4f3ea;--shadow:0 1px 2px rgba(29,43,40,.05),0 6px 20px rgba(29,43,40,.05);
+:root{color-scheme:light;--bg:#F4F1E9;--card:#ffffff;--ink:#172822;--muted:#52645d;--line:#e1e8e5;--soft:#eaf1ee;--pri:#244238;--pri-ink:#fff;--accent:#F4C37A;--warn:#9f351e;--warn-bg:#fcebe6;--ok:#237043;--ok-bg:#e4f3ea;--shadow:0 1px 2px rgba(29,43,40,.05),0 6px 20px rgba(29,43,40,.05);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1816;--card:#16231f;--ink:#e5efec;--muted:#8fa6a0;--line:#25362f;--soft:#1c2c27;--pri:#5fbfa6;--pri-ink:#0b1713;--warn:#ff9d85;--warn-bg:#3a211b;--ok:#6fd49a;--ok-bg:#183326;--shadow:none}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0f1816;--card:#16231f;--ink:#e5efec;--muted:#8fa6a0;--line:#25362f;--soft:#1c2c27;--pri:#5fbfa6;--pri-ink:#0b1713;--warn:#ff9d85;--warn-bg:#3a211b;--ok:#6fd49a;--ok-bg:#183326;--shadow:none}
@@ -16,11 +17,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 .wrap{max-width:1000px;margin:0 auto;padding:16px 16px 56px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:12px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:20px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#244238;display:grid;place-items:center;flex:none}
+.logo svg{width:32px;height:32px}
+.brand-lockup{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.brand-by{direction:ltr;unicode-bidi:isolate;font-size:.85rem;font-weight:500;color:var(--ink)}
+.footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem;direction:ltr}
+.footer a{color:var(--pri);text-underline-offset:3px}
+.footer a:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 h1{font-size:1.2rem;margin:0;line-height:1.2}
 .sub{color:var(--muted);font-size:.8rem}
 .tools{display:flex;gap:8px;align-items:center}
 input,select,button{font:inherit;color:inherit}
+input::placeholder{color:var(--muted);opacity:1}
 input,select{background:var(--soft);border:1px solid transparent;border-radius:10px;padding:9px 11px;min-width:0;width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .tools input{width:auto}
@@ -88,7 +96,7 @@ li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid 
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><div class="logo">💸</div><div><h1>مصاريفي واشتراكاتي</h1><div class="sub">كل فلس تحت عينك</div></div></div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M6 36V13H14L21 23L28 11H32V14H35V36H28V23L23 31H19L13 23V36Z"/><path d="M39 30H45V36H39Z"/></svg></div><div><div class="brand-lockup"><h1>مصاريفي</h1><span class="brand-by" lang="en" dir="ltr">by M&amp;M Cloud</span></div><div class="sub">مصاريفي واشتراكاتي · كل فلس تحت عينك</div></div></div>
     <div class="tools"><input type="month" id="month" aria-label="الشهر"><button class="icon" id="exp" aria-label="تصدير البيانات" title="تصدير البيانات (CSV)">⬇️</button><button class="icon" id="bak" aria-label="نسخة احتياطية" title="نسخة احتياطية (ملف)">💾</button><button class="icon" id="res" aria-label="استرجاع نسخة" title="استرجاع نسخة احتياطية">📂</button><input type="file" id="resf" accept="application/json,.json" hidden><button class="icon" id="theme" aria-label="تغيير المظهر">🌓</button></div>
   </div>
 
@@ -144,6 +152,7 @@ li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid 
       <ul id="el"></ul>
     </div>
   </div>
+  <footer class="footer" lang="en" dir="ltr">Developed by Mohammad Salem · <a href="https://mmcloud.online">M&amp;M Cloud</a></footer>
 </div>
 
 <script>
